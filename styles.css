@@ -140,15 +140,12 @@ h3 {
 
 .status-strip > div,
 .workflow-card,
-.panel,
-.workflow-grid > *,
-.panel-grid > * {
+.workflow-grid > * {
   min-width: 0;
 }
 
 .status-strip > div,
-.workflow-card,
-.panel {
+.workflow-card {
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--surface);
@@ -240,49 +237,6 @@ button {
   background: var(--accent-dark);
 }
 
-.panel-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
-  gap: 14px;
-}
-
-.panel {
-  padding: 18px;
-}
-
-.panel p,
-.plain-list {
-  color: var(--muted);
-}
-
-.command-row {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 10px;
-  margin-top: 14px;
-}
-
-code {
-  min-width: 0;
-  overflow-wrap: anywhere;
-  padding: 11px 12px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: #f9fafb;
-  color: #344054;
-  font-family: "SF Mono", Menlo, Consolas, monospace;
-  font-size: 13px;
-}
-
-.plain-list {
-  margin: 0;
-  padding-left: 18px;
-}
-
-.plain-list li + li {
-  margin-top: 8px;
-}
-
 footer {
   display: flex;
   justify-content: space-between;
@@ -303,8 +257,7 @@ footer {
   }
 
   .status-strip,
-  .workflow-grid,
-  .panel-grid {
+  .workflow-grid {
     grid-template-columns: 1fr;
   }
 
@@ -327,12 +280,7 @@ footer {
   }
 
   .workflow-card,
-  .panel,
   .status-strip > div {
     padding: 14px;
-  }
-
-  .command-row {
-    grid-template-columns: 1fr;
   }
 }

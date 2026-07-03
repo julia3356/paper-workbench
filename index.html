@@ -20,7 +20,7 @@
     <section class="intro" aria-labelledby="page-title">
       <p class="eyebrow">本地版 / 科研论文工具</p>
       <h1 id="page-title">论文工作台</h1>
-      <p class="lead">围绕论文初稿、证据验真和润色修正，提供一个统一的三入口工作台。当前版本用于本地工具协同，不承载服务器端论文处理。</p>
+      <p class="lead">围绕论文初稿、证据验真和润色修正，提供一个统一的三入口工作台。当前版本只提供前台入口和模块状态，不承载服务器端论文处理。</p>
       <p class="local-note">本地版说明：所有论文处理任务均在你的本地环境运行，不会上传到服务器。后续如开放服务器运行版，将在入口和数据边界上单独标识。</p>
     </section>
 
@@ -50,7 +50,7 @@
           <div class="card-index">01</div>
           <div>
             <h3>项目初始化 / 初稿</h3>
-            <p>整理论文基本信息、材料目录、参考文献和数据清单，为本地 Agent 生成初稿任务上下文。</p>
+            <p>整理论文基本信息、材料目录、参考文献和数据清单，为后续初稿生成准备上下文。</p>
             <span class="badge planned">规划中</span>
           </div>
         </article>
@@ -68,37 +68,11 @@
           <div class="card-index">03</div>
           <div>
             <h3>润色修正 / 二审</h3>
-            <p>从已有初稿进入全文批注、结构化二审意见和修订指令生成，再交给本地 Agent 执行。</p>
+            <p>从已有初稿进入全文批注、结构化二审意见和修订指令生成。</p>
             <a class="button" href="/tools/paper-annotator/">进入批注工具</a>
           </div>
         </article>
       </div>
-    </section>
-
-    <section class="panel-grid" aria-label="本地工具接入">
-      <article class="panel">
-        <div class="section-heading compact">
-          <p class="eyebrow">本地 Agent</p>
-          <h2>本地门户启动</h2>
-        </div>
-        <p>如果你已经在本机准备好论文材料和 09 项目，可在本地启动受控门户。该门户读取本机 workspace，不应直接暴露到公网。</p>
-        <div class="command-row">
-          <code id="portalCommand">uv run medical-paper-portal --host 127.0.0.1 --port 8765</code>
-          <button type="button" data-copy-target="portalCommand">复制</button>
-        </div>
-      </article>
-
-      <article class="panel">
-        <div class="section-heading compact">
-          <p class="eyebrow">边界</p>
-          <h2>当前不会做什么</h2>
-        </div>
-        <ul class="plain-list">
-          <li>不会上传论文全文、参考文献或数据文件到服务器。</li>
-          <li>不会在服务器端执行论文 Agent。</li>
-          <li>不会保存你的论文项目、批注或中间产物。</li>
-        </ul>
-      </article>
     </section>
   </main>
 
