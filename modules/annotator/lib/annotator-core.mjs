@@ -134,6 +134,8 @@ export function buildReviewMarkdown({ markdown = "", annotations = [] } = {}) {
 
 export function buildRevisionInstructions({
   projectTitle = "未命名论文项目",
+  projectRootPath = "",
+  localAgent = "",
   verificationStatus = "verification_not_started",
   articleSlug = "main",
   sourceVersion = "v1",
@@ -142,9 +144,12 @@ export function buildRevisionInstructions({
 } = {}) {
   const source = safeVersion(sourceVersion);
   const target = targetVersion ? safeVersion(targetVersion) : nextVersion([source]);
-  const sourceFile = `annotation-work/articles/${articleSlug}/versions/${source}.md`;
-  const annotationsFile = `annotation-work/articles/${articleSlug}/review-notes/rounds/${source}.annotations.json`;
-  const outputFile = `annotation-work/articles/${articleSlug}/versions/${target}.md`;
+  const sourceFile = joinProjectPath(projectRootPath, `annotation-work/articles/${articleSlug}/versions/${source}.md`);
+  const annotationsFile = joinProjectPath(projectRootPath, `annotation-work/articles/${articleSlug}/review-notes/rounds/${source}.annotations.json`);
+  const outputFile = joinProjectPath(projectRootPath, `annotation-work/articles/${articleSlug}/versions/${target}.md`);
+  const revisionLogFile = joinProjectPath(projectRootPath, `annotation-work/articles/${articleSlug}/tips/<task-id>.md`);
+  const reviewNotesFile = joinProjectPath(projectRootPath, "reviews/human-second-review.md");
+  const revisionGuidanceFile = joinProjectPath(projectRootPath, "manuscript/revision-guidance.md");
   const warning = verificationStatus === "verification_not_started"
     ? "当前项目尚未完成证据验真。可以进行语言润色，但涉及结论、数据和引用的修改应先进入“验真 / 证据审计”确认。"
     : "请遵守当前项目的证据验真结果，不能放大或虚构结论。";
@@ -157,6 +162,9 @@ export function buildRevisionInstructions({
     "",
     "所有任务均在本地运行，不会上传服务器。请只读取当前项目目录内的文件，并只写回指定输出路径。",
     "",
+    "如果当前版本未配置本地 Agent，请复制下面整段指令，粘贴到 Claude、Codex 或其他本地 Agent 工具页面的输入框中执行。",
+    localAgent ? `建议使用：${localAgent}` : "建议使用：页面中已选择的本地 Agent。",
+    "",
     "## 输入文件",
     "",
     `- 当前草稿：${sourceFile}`,
@@ -166,9 +174,9 @@ export function buildRevisionInstructions({
     "## 输出文件",
     "",
     `- 下一版草稿：${outputFile}`,
-    "- 修订记录：annotation-work/articles/main/tips/<task-id>.md",
-    "- 人工二审：reviews/human-second-review.md",
-    "- 修订指导：manuscript/revision-guidance.md",
+    `- 修订记录：${revisionLogFile}`,
+    `- 人工二审：${reviewNotesFile}`,
+    `- 修订指导：${revisionGuidanceFile}`,
     "",
     "## 风险提示",
     "",
@@ -182,6 +190,12 @@ export function buildRevisionInstructions({
     "4. 无法处理或需要新证据的问题，写入待人工确认清单。",
     "",
   ].join("\n");
+}
+
+export function joinProjectPath(projectRootPath, relativePath) {
+  const relative = String(relativePath || "").replace(/\\/g, "/").replace(/^\/+/, "");
+  const root = String(projectRootPath || "").trim().replace(/\\/g, "/").replace(/\/+$/, "");
+  return root ? `${root}/${relative}` : relative;
 }
 
 export function hashText(text) {
@@ -199,4 +213,3 @@ function makeAnnotationId(version, createdAt) {
   const suffix = Math.floor(Math.random() * 1000).toString().padStart(3, "0");
   return `ann-${safeVersion(version)}-${stamp}-${suffix}`;
 }
-

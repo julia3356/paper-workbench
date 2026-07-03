@@ -52,3 +52,17 @@ assert.ok(instructions.includes("annotation-work/articles/main/versions/v3.md"))
 assert.ok(instructions.includes("当前项目尚未完成证据验真"));
 assert.equal(ANNOTATOR_FILES.workDir, "annotation-work");
 
+const absoluteInstructions = buildRevisionInstructions({
+  projectTitle: "示例论文",
+  projectRootPath: "/Users/demo/paper-a",
+  localAgent: "codex",
+  articleSlug: "main",
+  sourceVersion: "v2",
+  targetVersion: "v3",
+  annotationCount: 1,
+});
+
+assert.ok(absoluteInstructions.includes("/Users/demo/paper-a/annotation-work/articles/main/versions/v2.md"));
+assert.ok(absoluteInstructions.includes("/Users/demo/paper-a/annotation-work/articles/main/versions/v3.md"));
+assert.ok(absoluteInstructions.includes("如果当前版本未配置本地 Agent"));
+assert.ok(absoluteInstructions.includes("建议使用：codex"));

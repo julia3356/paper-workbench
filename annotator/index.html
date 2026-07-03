@@ -59,11 +59,44 @@
         </label>
         <button id="saveOutputs" type="button">写入批注与修订文件</button>
       </div>
+      <label class="project-path-field">
+        <span>项目目录绝对路径</span>
+        <input id="projectRootPath" type="text" placeholder="例如：/Users/name/paper-project，用于生成可直接粘贴给本地 Agent 的指令">
+      </label>
+      <div class="agent-probe" aria-label="本地 Agent 选择">
+        <div class="agent-probe-head">
+          <div>
+            <p class="eyebrow">本地 Agent</p>
+            <h3>选择修订执行工具</h3>
+          </div>
+          <button id="probeAgents" class="secondary" type="button">探查本地 Agent</button>
+        </div>
+        <p id="agentProbeStatus" class="helper-text">未探查。浏览器无法直接执行终端命令，将优先读取当前项目 .env 中的 Agent 配置，并提供候选项供手动选择。</p>
+        <div id="agentChoices" class="agent-choices" role="radiogroup" aria-label="Agent 候选">
+          <label><input type="radio" name="localAgent" value="codex"> Codex CLI / Codex 页面</label>
+          <label><input type="radio" name="localAgent" value="claude"> Claude Code / Claude 页面</label>
+          <label><input type="radio" name="localAgent" value="workbuddy"> WorkBuddy</label>
+          <label><input type="radio" name="localAgent" value="manual" checked> 手动复制指令</label>
+        </div>
+      </div>
       <p id="statusText" class="status-message" role="status">请选择当前论文项目目录。若项目尚未验真，涉及结论、数据和引用的修改需要谨慎处理。</p>
       <p id="riskNotice" class="risk-notice" hidden>当前项目尚未完成证据验真。你可以继续进行语言润色和批注，但涉及结论、数据和引用的修改应先进入“验真 / 证据审计”确认。</p>
     </section>
 
     <section class="review-workbench" aria-label="全文批注工作台">
+      <aside class="version-sidebar" aria-label="版本文件">
+        <div class="sidebar-head">
+          <div>
+            <p class="eyebrow">版本</p>
+            <h2>草稿版本</h2>
+          </div>
+          <button id="refreshVersions" class="secondary" type="button">刷新</button>
+        </div>
+        <div id="versionList" class="version-list">
+          <p class="empty">选择项目目录后，会列出本项目 annotation-work 中的 v1-vN 文件。</p>
+        </div>
+      </aside>
+
       <article id="paperPreview" class="paper-preview" tabindex="0" aria-label="论文正文预览">
         <p class="empty">尚未载入论文草稿。请选择项目目录后读取 `manuscript/draft-vNNN.md`，或导入 Markdown 草稿。</p>
       </article>
@@ -76,8 +109,14 @@
           </div>
           <button id="annotateSelection" type="button">批注选中内容</button>
         </div>
+        <div class="annotation-command-panel" aria-label="批注处理动作">
+          <button id="exportAnnotations" class="secondary" type="button">导出批注 JSON</button>
+          <button id="reviseByAnnotations" class="secondary" type="button">根据批注修订（版本号+1）</button>
+          <textarea id="feedbackInput" placeholder="补充修订要求...（可选，将带入上一轮修订 Session 继续优化）"></textarea>
+          <button id="appendFeedback" class="secondary" type="button">追加反馈修订（版本号不变）</button>
+        </div>
         <div id="annotationsList" class="annotations-list">
-          <p class="empty">还没有批注。请在左侧正文中选中文本后添加批注。</p>
+          <p class="empty">暂无批注。选中文章内容后提交批注，会显示在这里。</p>
         </div>
       </aside>
     </section>
@@ -89,7 +128,7 @@
       </div>
       <div class="control-row">
         <button id="generateInstructions" type="button">生成修订指令</button>
-        <button id="downloadPacket" class="secondary" type="button">下载二审包</button>
+        <button id="openOutputFolder" class="secondary" type="button">打开输出文件夹</button>
       </div>
       <textarea id="instructionOutput" class="instruction-output" readonly placeholder="生成后显示 revision-instructions.md 内容。"></textarea>
     </section>
@@ -98,7 +137,7 @@
   <dialog id="annotationDialog" class="annotation-dialog">
     <form method="dialog">
       <div class="section-heading compact">
-        <p class="eyebrow">新增批注</p>
+        <p id="annotationDialogMode" class="eyebrow">新增批注</p>
         <h2>结构化二审意见</h2>
       </div>
       <label>
@@ -168,4 +207,3 @@
   <script type="module" src="../modules/annotator/app.mjs"></script>
 </body>
 </html>
-

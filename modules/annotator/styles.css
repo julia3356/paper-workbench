@@ -24,6 +24,7 @@
 .project-status > div,
 .panel,
 .paper-preview,
+.version-sidebar,
 .annotation-sidebar {
   border: 1px solid var(--line);
   border-radius: 8px;
@@ -41,6 +42,66 @@
 
 .annotator-start {
   margin-bottom: 16px;
+}
+
+.annotator-start .control-row {
+  margin-bottom: 12px;
+}
+
+.project-path-field {
+  display: grid;
+  gap: 6px;
+  margin: 10px 0 14px;
+}
+
+.project-path-field input {
+  width: 100%;
+  min-height: 38px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 8px 10px;
+  font: inherit;
+}
+
+.agent-probe {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fbfcfd;
+}
+
+.agent-probe-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.agent-probe h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.helper-text {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.agent-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+}
+
+.agent-choices label {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  white-space: nowrap;
 }
 
 .control-row {
@@ -102,10 +163,44 @@ button.secondary,
 
 .review-workbench {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(320px, 0.38fr);
+  grid-template-columns: 220px minmax(0, 1fr) 340px;
   gap: 16px;
   align-items: start;
   margin-bottom: 16px;
+}
+
+.version-sidebar {
+  position: sticky;
+  top: 76px;
+  max-height: calc(100vh - 92px);
+  overflow: auto;
+  padding: 14px;
+}
+
+.version-list {
+  display: grid;
+  gap: 8px;
+}
+
+.version-item {
+  display: grid;
+  gap: 2px;
+  justify-items: start;
+  width: 100%;
+  min-height: 46px;
+  border-color: var(--line);
+  background: #fff;
+  color: var(--text);
+}
+
+.version-item span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.version-item.active {
+  border-color: var(--accent);
+  background: #ecfdf9;
 }
 
 .paper-preview {
@@ -144,6 +239,13 @@ button.secondary,
   border-radius: 4px;
   background: #fef08a;
   box-shadow: 0 0 0 2px #fef08a;
+  cursor: pointer;
+}
+
+.annotation-mark.is-focused,
+.annotation-item.is-focused {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .annotation-sidebar {
@@ -165,6 +267,26 @@ button.secondary,
 .annotations-list {
   display: grid;
   gap: 10px;
+}
+
+.annotation-command-panel {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.annotation-command-panel button,
+.annotation-command-panel textarea {
+  width: 100%;
+}
+
+.annotation-command-panel textarea {
+  min-height: 96px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px;
+  resize: vertical;
+  font: inherit;
 }
 
 .annotation-item {
@@ -304,7 +426,8 @@ button.secondary,
     grid-template-columns: 1fr;
   }
 
-  .annotation-sidebar {
+  .annotation-sidebar,
+  .version-sidebar {
     position: static;
     max-height: none;
   }
@@ -329,5 +452,10 @@ button.secondary,
 
   .output-panel .control-row {
     grid-template-columns: 1fr;
+  }
+
+  .agent-probe-head,
+  .agent-choices {
+    display: grid;
   }
 }
