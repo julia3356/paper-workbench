@@ -23,7 +23,13 @@
 
 ## 部署
 
-将本目录作为静态文件发布到：
+远端工具项目目录：
+
+```text
+/home/work/project/paper-workbench/
+```
+
+nginx 转发后的对外 URI：
 
 ```text
 /tools/paper-workbench/
@@ -31,7 +37,7 @@
 
 不需要构建步骤。
 
-如果使用 nginx 代理到本地静态服务，base path 应保持：
+如果使用 nginx 代理到本地静态服务，应在 `/home/work/project/paper-workbench/` 下启动服务，base path 应保持：
 
 ```text
 /tools/paper-workbench/
