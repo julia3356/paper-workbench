@@ -1,0 +1,333 @@
+.annotator-shell {
+  width: min(1280px, 100%);
+}
+
+.annotator-shell *,
+.annotation-dialog * {
+  min-width: 0;
+}
+
+.annotator-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.65fr);
+  gap: 18px;
+  align-items: stretch;
+  margin-bottom: 18px;
+}
+
+.project-status {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.project-status > div,
+.panel,
+.paper-preview,
+.annotation-sidebar {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.project-status > div {
+  min-width: 0;
+  padding: 12px;
+}
+
+.panel {
+  padding: 16px;
+}
+
+.annotator-start {
+  margin-bottom: 16px;
+}
+
+.control-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.control-row > * {
+  max-width: 100%;
+}
+
+button.secondary,
+.file-button.secondary {
+  border-color: var(--line);
+  background: #fff;
+  color: var(--text);
+}
+
+.file-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  padding: 7px 12px;
+  font: inherit;
+  cursor: pointer;
+  white-space: normal;
+}
+
+.file-button input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.status-message {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.risk-notice {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border: 1px solid var(--warning-line);
+  border-radius: 8px;
+  background: var(--warning-bg);
+  color: var(--warning-text);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.review-workbench {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 0.38fr);
+  gap: 16px;
+  align-items: start;
+  margin-bottom: 16px;
+}
+
+.paper-preview {
+  min-height: 640px;
+  padding: 28px;
+  overflow: auto;
+}
+
+.paper-preview h1,
+.paper-preview h2,
+.paper-preview h3,
+.paper-preview h4 {
+  margin-top: 22px;
+}
+
+.paper-preview p,
+.paper-preview li,
+.paper-preview blockquote {
+  color: #26323f;
+}
+
+.paper-preview blockquote {
+  margin: 12px 0;
+  padding-left: 12px;
+  border-left: 3px solid var(--line);
+}
+
+.paper-preview pre {
+  overflow: auto;
+  padding: 12px;
+  border-radius: 8px;
+  background: #f3f5f8;
+}
+
+.annotation-mark {
+  border-radius: 4px;
+  background: #fef08a;
+  box-shadow: 0 0 0 2px #fef08a;
+}
+
+.annotation-sidebar {
+  position: sticky;
+  top: 76px;
+  max-height: calc(100vh - 92px);
+  overflow: auto;
+  padding: 14px;
+}
+
+.sidebar-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.annotations-list {
+  display: grid;
+  gap: 10px;
+}
+
+.annotation-item {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fbfcfd;
+}
+
+.annotation-item-head,
+.annotation-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.annotation-item-head span {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #eef2f6;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.annotation-item blockquote {
+  margin: 10px 0;
+  padding-left: 10px;
+  border-left: 3px solid #94c6bf;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.annotation-actions button {
+  min-height: 30px;
+  padding: 4px 8px;
+  font-size: 13px;
+}
+
+.output-panel {
+  display: grid;
+  gap: 12px;
+}
+
+.instruction-output {
+  width: 100%;
+  min-height: 260px;
+  resize: vertical;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px;
+  font: 14px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.annotation-dialog {
+  width: min(760px, calc(100vw - 28px));
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0;
+}
+
+.annotation-dialog form {
+  display: grid;
+  gap: 12px;
+  padding: 18px;
+}
+
+.annotation-dialog label,
+.annotation-dialog label span {
+  display: grid;
+  gap: 6px;
+}
+
+.annotation-dialog textarea,
+.annotation-dialog select {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 9px 10px;
+  font: inherit;
+}
+
+.annotation-dialog textarea {
+  min-height: 84px;
+  resize: vertical;
+}
+
+.dialog-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.empty {
+  color: var(--muted);
+}
+
+@media (max-width: 900px) {
+  .annotator-page {
+    overflow-x: hidden;
+  }
+
+  .annotator-page main.annotator-shell {
+    width: min(300px, calc(100vw - 24px));
+    max-width: min(300px, calc(100vw - 24px));
+    margin: 0 auto;
+    padding-right: 0;
+    padding-left: 0;
+  }
+
+  .annotator-page .topbar {
+    gap: 10px;
+    width: min(300px, calc(100vw - 24px));
+    max-width: min(300px, calc(100vw - 24px));
+    margin: 0 auto;
+    padding-right: 0;
+    padding-left: 0;
+  }
+
+  .annotator-page nav {
+    flex-wrap: wrap;
+  }
+
+  .annotator-hero .lead,
+  .annotator-hero .local-note {
+    width: 100%;
+    max-width: 100%;
+    white-space: normal;
+    word-break: break-all;
+  }
+
+  .annotator-hero,
+  .review-workbench,
+  .project-status,
+  .dialog-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .annotation-sidebar {
+    position: static;
+    max-height: none;
+  }
+
+  .paper-preview {
+    min-height: 420px;
+    padding: 18px;
+  }
+}
+
+@media (max-width: 520px) {
+  .control-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .control-row > *,
+  .control-row button,
+  .control-row .file-button {
+    width: 100%;
+  }
+
+  .output-panel .control-row {
+    grid-template-columns: 1fr;
+  }
+}

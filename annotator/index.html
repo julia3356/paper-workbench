@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>润色修正 / 二审 - 论文工作台</title>
+  <meta name="description" content="本地运行的论文全文批注、结构化二审和修订指令生成">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../modules/annotator/styles.css">
+</head>
+<body class="annotator-page">
+  <header class="topbar">
+    <a class="brand" href="../">论文工作台</a>
+    <nav aria-label="工具导航">
+      <a href="../">工作台</a>
+      <a aria-current="page" href="./">润色修正 / 二审</a>
+    </nav>
+  </header>
+
+  <main class="annotator-shell">
+    <section class="annotator-hero" aria-labelledby="annotator-title">
+      <div>
+        <p class="eyebrow">当前项目 / 润色修正</p>
+        <h1 id="annotator-title">全文批注工作区</h1>
+        <p class="lead">读取当前论文项目目录中的草稿，在本地完成全文批注、结构化二审意见和修订指令生成。</p>
+        <p class="local-note">所有任务均在本地运行，不会上传服务器。请选择 paper-workbench 已选论文项目目录，页面只读写该目录及其 annotation-work 子目录。</p>
+      </div>
+      <div class="project-status" aria-label="当前项目状态">
+        <div>
+          <span class="status-label">项目</span>
+          <strong id="projectName">尚未选择</strong>
+        </div>
+        <div>
+          <span class="status-label">草稿版本</span>
+          <strong id="versionLabel">未载入</strong>
+        </div>
+        <div>
+          <span class="status-label">批注数量</span>
+          <strong id="annotationCount">0</strong>
+        </div>
+        <div>
+          <span class="status-label">验真状态</span>
+          <strong id="verificationStatus">未读取</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="annotator-start panel" aria-label="批注工作区启动">
+      <div class="section-heading compact">
+        <p class="eyebrow">启动面板</p>
+        <h2>连接当前论文项目目录</h2>
+      </div>
+      <div class="control-row">
+        <button id="chooseProject" type="button">选择项目目录</button>
+        <button id="readDraft" class="secondary" type="button">读取最新草稿</button>
+        <label class="file-button secondary">
+          导入 Markdown 草稿
+          <input id="importDraft" type="file" accept=".md,.markdown,.txt,text/markdown,text/plain">
+        </label>
+        <button id="saveOutputs" type="button">写入批注与修订文件</button>
+      </div>
+      <p id="statusText" class="status-message" role="status">请选择当前论文项目目录。若项目尚未验真，涉及结论、数据和引用的修改需要谨慎处理。</p>
+      <p id="riskNotice" class="risk-notice" hidden>当前项目尚未完成证据验真。你可以继续进行语言润色和批注，但涉及结论、数据和引用的修改应先进入“验真 / 证据审计”确认。</p>
+    </section>
+
+    <section class="review-workbench" aria-label="全文批注工作台">
+      <article id="paperPreview" class="paper-preview" tabindex="0" aria-label="论文正文预览">
+        <p class="empty">尚未载入论文草稿。请选择项目目录后读取 `manuscript/draft-vNNN.md`，或导入 Markdown 草稿。</p>
+      </article>
+
+      <aside class="annotation-sidebar" aria-label="批注列表">
+        <div class="sidebar-head">
+          <div>
+            <p class="eyebrow">二审批注</p>
+            <h2>批注列表</h2>
+          </div>
+          <button id="annotateSelection" type="button">批注选中内容</button>
+        </div>
+        <div id="annotationsList" class="annotations-list">
+          <p class="empty">还没有批注。请在左侧正文中选中文本后添加批注。</p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="panel output-panel" aria-label="修订输出">
+      <div class="section-heading compact">
+        <p class="eyebrow">输出</p>
+        <h2>修订指令与二审包</h2>
+      </div>
+      <div class="control-row">
+        <button id="generateInstructions" type="button">生成修订指令</button>
+        <button id="downloadPacket" class="secondary" type="button">下载二审包</button>
+      </div>
+      <textarea id="instructionOutput" class="instruction-output" readonly placeholder="生成后显示 revision-instructions.md 内容。"></textarea>
+    </section>
+  </main>
+
+  <dialog id="annotationDialog" class="annotation-dialog">
+    <form method="dialog">
+      <div class="section-heading compact">
+        <p class="eyebrow">新增批注</p>
+        <h2>结构化二审意见</h2>
+      </div>
+      <label>
+        <span>选中的原文</span>
+        <textarea id="selectedTextPreview" readonly></textarea>
+      </label>
+      <label>
+        <span>批注意见</span>
+        <textarea id="annotationComment" placeholder="例如：这句话证据不足，请改成更谨慎的表述，并标记需要补充引用。"></textarea>
+      </label>
+      <div class="dialog-grid">
+        <label>
+          <span>优先级</span>
+          <select id="annotationPriority">
+            <option value="high">高</option>
+            <option value="medium" selected>中</option>
+            <option value="low">低</option>
+          </select>
+        </label>
+        <label>
+          <span>分类</span>
+          <select id="annotationCategory">
+            <option value="next-draft">下一版草稿</option>
+            <option value="evidence-check">证据核查</option>
+            <option value="writing-principle">写作方向和原则</option>
+            <option value="question">需要人工确认</option>
+            <option value="workflow-lesson">流程经验</option>
+          </select>
+        </label>
+        <label>
+          <span>处理动作</span>
+          <select id="annotationAction">
+            <option value="revise-selection" selected>修订选区</option>
+            <option value="replace-selection">替换选区</option>
+            <option value="delete-selection">删除选区</option>
+            <option value="rewrite-section">重写段落</option>
+            <option value="do-not-apply-directly">不直接写入正文</option>
+          </select>
+        </label>
+        <label>
+          <span>批注角色</span>
+          <select id="annotationRole">
+            <option value="agent-instruction" selected>Agent 指令</option>
+            <option value="replacement-direction">替换方向</option>
+            <option value="replacement-text">替换文案</option>
+            <option value="diagnosis">诊断</option>
+            <option value="question">问题</option>
+            <option value="workflow-rule">流程规则</option>
+          </select>
+        </label>
+      </div>
+      <label>
+        <span>替换方向或候选文案</span>
+        <textarea id="replacementHint" placeholder="可选。写入能被改写 Agent 使用的替换方向或候选表达。"></textarea>
+      </label>
+      <label>
+        <span>给 Agent 的执行边界</span>
+        <textarea id="agentInstruction" placeholder="可选。说明不要写进正文的规则、事实边界或处理限制。"></textarea>
+      </label>
+      <div class="control-row">
+        <button id="saveAnnotation" type="button">保存批注</button>
+        <button id="cancelAnnotation" class="secondary" type="button">取消</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="../modules/annotator/app.mjs"></script>
+</body>
+</html>
+
